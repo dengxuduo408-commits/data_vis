@@ -5,7 +5,7 @@ class RandomWalk:
 
     def __init__(self,num_points=5000): #init前后两条英语下划线；self代表具体对象自己，该方法在创建具体对象时会自动运行
         '''初始化随机游走的属性'''
-        self.num_points = num_points   #self.xxx都是这个对象自己的属性，这里把传进来的num_points存成对象自己的属性
+        self.num_points = num_points   #self.xxx都是这个对象自己的属性，这里把传进来的num_points保存成对象自己的属性
 
         # 所有随机游走都始于（0，0）
         self.x_values = [0]
