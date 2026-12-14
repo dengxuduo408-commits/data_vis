@@ -6,7 +6,21 @@ path = Path('download_data/eq_data/all_month.geojson') #创建了一个path对�
 contents = path.read_text(encoding='utf-8') # “_read”：以文本形式，把整个文件内容一次性读出来，返回一个（一行）超长的字符串（此时还是json格式的字符串） 。
 all_eq_data = json.loads(contents) # “loads:load string”，将文件的json格式字符串转换为python对象；json的{}对象就变成python里的字典。所以all_eq_data就是一个多层嵌套的大字典。
 
-# 将数据文件转换为更易阅读的版本
-path = Path('download_data/eq_data/readable_eq_data.geojson') #创建一个新路径对象，指定写入文件的路径。并且这里将变量path重新赋值了，覆盖了原来的。
-readable_contents = json.dumps(all_eq_data,indent=4) #dump—s是导出字符串，正好和loads相反，是把python对象转成json格式的字符串。indent=4 控制缩进量，每往下一层嵌套，就缩进4个空格并换行。
-path.write_text(readable_contents,encoding='utf-8')
+# 查看数据集中的所有地震
+all_eq_dicts = all_eq_data['features'] # 提取键'features'对应的值，数据集里对应的值是一个大列表。包含了10551次地震的全部数据。一个地震的相关数据就是列表中的一个字典（元素）：因此该变量取名就叫做“所有的地震字典”
+
+mags, titles, lons, lats = [], [], [], []
+for eq_dict in all_eq_dicts: #遍历每一个地震字典
+    mag = eq_dict['properties']['mag']
+    title = eq_dict['properties']['title']
+    lon = eq_dict['geometry']['coordinates'][0] #经度
+    lat = eq_dict['geometry']['coordinates'][1] #纬度
+    mags.append(mag)
+    titles.append(title) 
+    lons.append(lon) 
+    lats.append(lat) 
+
+print(mags[:10])
+print(titles[:2])
+print(lons[:5])
+print(lats[:5])
